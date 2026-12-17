@@ -1,12 +1,19 @@
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.HashMap;
+import java.util.List;
 
 public class day4 {
     public static void main(String[] args){
         // rotate r=new rotate();
         // System.out.println(r.rotateString("abcde","mahi"));
 
-    anagram a=new anagram();
-    System.out.println(a.anagram1("mahima","himama"));
+        SortCharactersbyFrequency s=new SortCharactersbyFrequency();
+       System.out.println( s.checker("mahimaa"));
+
+
+    // anagram a=new anagram();
+    // System.out.println(a.anagram1("mahima","himama"));
     
     }
 }
@@ -33,5 +40,31 @@ class anagram{
         
         return Arrays.equals(arr1,arr2);
         
+    }
+}
+
+class SortCharactersbyFrequency{
+    public List<Character> checker(String s){
+
+       
+        HashMap<Character,Integer>map=new HashMap<>();
+       for(int i=0;i<s.length();i++){
+           char ch=s.charAt(i);
+          map.put(ch, map.getOrDefault(ch, 0)+1);
+        }
+
+        List<Character>ans=new ArrayList<>();
+        for(int freq=s.length()-1;freq>0;freq--){
+            for(char ch='a';ch<='z';ch++){
+                if(map.getOrDefault(ch,0)==freq)
+                    {
+                        ans.add(ch);
+                    }
+            }
+        }
+
+        return ans;
+
+
     }
 }
