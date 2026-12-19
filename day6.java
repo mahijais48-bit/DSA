@@ -2,7 +2,7 @@ public class day6 {
 
 
 
-    //palindrome
+    //prime
          static boolean checkPrime(int num) {
 if(num<=1){
     return false;
