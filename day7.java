@@ -39,7 +39,7 @@ public class day7 {
         }
         return arr;
     }
-
+//insertion
     static int[] insertionsort(int arr[]){
         int n=arr.length;
         for(int i=0;i<n;i++){
