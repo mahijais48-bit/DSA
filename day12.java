@@ -2,7 +2,14 @@ import java.util.Arrays;
 import java.util.HashMap;
 
 public class day12 {
-
+ public static void main(String[] args){
+         int arr1[]={1,2,4,2,0,9};
+         int target=11;
+         int[] ans = twoSum(arr1, target);
+        System.out.println(Arrays.toString(ans));
+            int n=arr1.length;
+    //System.out.println(maxSubarray(arr1));
+    }
 
 //two sum
 static int[] twoSum(int[] nums,int target){
@@ -31,12 +38,5 @@ return new int []{-1,-1};
         }
         return maxsum;
     }
-    public static void main(String[] args){
-         int arr1[]={1,2,4,2,0,9};
-         int target=11;
-         int[] ans = twoSum(arr1, target);
-        System.out.println(Arrays.toString(ans));
-    int n=arr1.length;
-    //System.out.println(maxSubarray(arr1));
-    }
+   
 }
