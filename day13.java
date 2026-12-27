@@ -9,9 +9,42 @@ public class day13 {
         //     {
         //         System.out.println(arr[i]);
         //     }
-            System.out.println(majorityElement(arr));
+         System.out.println(subarray(arr));
+            //System.out.println(majorityElement(arr));
         
     }
+    //subarray by kadanes
+
+    static int subarray(int arr[]){
+        int n=arr.length;
+        long maxi=Integer.MIN_VALUE;
+        int sum=0;
+
+        long start=-1;
+        long startans=-1;
+        long endans=-1;
+
+        for(int i=0;i<n;i++){
+            if(sum==0){
+                start=i;
+
+            }
+            sum+=arr[i];
+            if(sum>maxi){
+                maxi=sum;
+                startans=start;
+                endans=i;
+            }
+            if(sum<0){
+                sum=0;
+            }
+           
+        }
+         System.out.println(startans+" ,"+endans);
+        
+        return (int)maxi;
+    }
+
     //majority element
     static  int majorityElement(int[] nums) {
         int el=0,count=0;
