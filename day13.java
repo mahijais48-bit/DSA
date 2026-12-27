@@ -3,14 +3,43 @@ import java.util.Arrays;
 public class day13 {
     public static void main(String[] args)
     {
-        int[] arr = {0, 1, 2, 0, 1, 2, 1, 2, 0, 0, 0, 1};
-        sortZeroOneTwo(arr);
-        for(int i=0;i<arr.length;i++)
-            {
-                System.out.println(arr[i]);
-            }
+        int[] arr = {2,4,3,4,3,3,3,3,};
+        // sortZeroOneTwo(arr);
+        // for(int i=0;i<arr.length;i++)
+        //     {
+        //         System.out.println(arr[i]);
+        //     }
+            System.out.println(majorityElement(arr));
         
     }
+    //majority element
+    static  int majorityElement(int[] nums) {
+        int el=0,count=0;
+        for(int i=0; i<nums.length;i++){
+            if(count==0){
+                count=1;
+                el=nums[i];
+                
+            }else if(nums[i]==el){
+                count++;
+            }else{
+                count--;
+            }
+
+        }
+        int  count1=0;
+        for(int i=0;i<nums.length;i++){
+            if(el==nums[i]){
+                count++;
+            }
+        }
+        if(count>nums.length/2){
+            return el;
+        }
+        return -1;
+    }
+
+    //optimal if sortZeroOneTwo
     static void swap(int a[],int i,int j)
     {
         int temp=a[i];
