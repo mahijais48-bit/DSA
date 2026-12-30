@@ -1,19 +1,40 @@
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+
 public class day15 {
     public static void main(String[] args){
-    int arr[]={7,8,9,10};
-    int arr1[]={1,2,3};
+    int arr1[]={7,1,10,23,2,4,6};
+    int arr[]={1,2,3};
     int n=arr1.length;
-      permutation(arr1);
+        System.out.println( leader(arr1));
+      //permutation(arr1);
      for(int i=0;i<arr1.length;i++){
         System.out.println(arr1[i]);
-    }
-
+        }
      }
+//leader in array
+static List<Integer> leader(int[] arr){
+    List<Integer>ans=new ArrayList<>();
+    int maxi=Integer.MIN_VALUE;
+    int n=arr.length;
+    for(int i=n-1;i>=0;i--){
+        if(arr[i]>maxi){
+            ans.add(arr[i]);
+        }
+        maxi=Math.max(maxi,arr[i]);
+    }
+   Collections.sort(ans);
+    return ans;
+}
+
+
+
+//next permutation
      static void swap(int arr[],int start,int last){
         int temp=arr[start];
         arr[start]=arr[last];
         arr[last]=temp;
-
      }
      static void rev(int arr[],int start,int last){
         while(start<last){
