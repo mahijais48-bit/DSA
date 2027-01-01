@@ -4,16 +4,44 @@ import java.util.List;
 public class day17 {
     public static void main(String[] args){
     
-        int[][] arr = {
-            {1, 2, 3},
-            {4, 5, 6},
-            {7, 8, 9}
-        };
+        // int[][] arr = {
+        //     {1, 2, 3},
+        //     {4, 5, 6},
+        //     {7, 8, 9}
+        // };
 
-        List<Integer> result = spiralOrder(arr);
+        // List<Integer> result = spiralOrder(arr);
+        // System.out.println(result); 
+        generate(4);
+         List<List<Integer>> result = generate(4);
         System.out.println(result); 
+
     }
 
+    //pascal triangle
+
+    static List<Integer> generateRow(int row){
+        long ans=1;
+        List<Integer>ansRow=new ArrayList<>();
+        ansRow.add(1);
+
+          for (int col = 1; col < row; col++) {
+            ans = ans * (row - col);
+            ans = ans / col;
+            ansRow.add((int) ans);
+        }
+
+        return ansRow;
+    }
+
+    static  List<List<Integer>> generate(int numRows) {
+        List<List<Integer>> ans = new ArrayList<>();
+        for (int i = 1; i <= numRows; i++) {
+            ans.add(generateRow(i));
+        }
+        return ans;
+    }
+//spiralOrder
     static List<Integer>spiralOrder(int[][] mat){
         List<Integer>ans=new ArrayList<>();
         if(mat==null||mat.length==0||mat[0].length==0){
