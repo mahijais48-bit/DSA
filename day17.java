@@ -1,21 +1,67 @@
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 
 public class day17 {
     public static void main(String[] args){
-    
+    int arr[]={-1, 0, 1, 2, -1, -4};
+    int n=arr.length;
+
         // int[][] arr = {
         //     {1, 2, 3},
         //     {4, 5, 6},
         //     {7, 8, 9}
         // };
 
+        List<List<Integer>> result = triplet(n,arr);
+        System.out.println(result);
+
+
         // List<Integer> result = spiralOrder(arr);
         // System.out.println(result); 
-        generate(4);
-         List<List<Integer>> result = generate(4);
-        System.out.println(result); 
 
+
+      
+        //  List<List<Integer>> result = generate(4);
+        // System.out.println(result); 
+
+    }
+    //3sum
+    static List<List<Integer>>triplet(int n,int[]num){
+        List<List<Integer>>ans=new ArrayList<>();
+        Arrays.sort(num);
+        for(int i=0;i<n;i++){
+            if(i>0 && num[i]==num[i-1]){
+            continue;
+            }
+            int j=i+1;
+            int k=n-1;
+            while(j<k){
+                int sum=num[i]+num[j]+num[k];
+                if(sum<0){
+                    j++;
+
+                }else if (sum>0){
+                    k--;
+                }else{
+                    List<Integer>temp=new ArrayList<>();
+                    temp.add(num[i]);
+                    temp.add(num[j]);
+                    temp.add(num[k]);
+                    ans.add(temp);
+
+                    j++;
+                    k--;
+                    while(j<k && num[j]==num[j-1]){
+                        j++;
+                    }
+                    while(j<k && num[k]==num[k+1]){
+                        k--;
+                    }
+                }
+            }
+        }
+        return ans;
     }
 
     //pascal triangle
